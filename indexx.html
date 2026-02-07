@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Praneshwari</title>
+    <style>
+        :root { --pink: #ff4d6d; --light: #fff0f3; --dark: #590d22; }
+        body { background: var(--light); font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: var(--dark); text-align: center; overflow: hidden; }
+        .card { width: 90%; max-width: 400px; background: white; padding: 25px; border-radius: 25px; box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2); position: relative; }
+        .hidden { display: none; }
+        .heart { font-size: 70px; cursor: pointer; animation: beat 1.2s infinite; display: inline-block; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        .btn { background: var(--pink); color: white; border: none; padding: 12px 25px; border-radius: 25px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .photo-slot { width: 100%; height: 250px; background: #eee; border-radius: 15px; margin: 15px 0; overflow: hidden; border: 3px solid var(--pink); }
+        .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+        .message { font-style: italic; font-size: 1.1rem; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="s1">
+        <h1>Hi Sneha...</h1>
+        <p>I have a secret message for you.</p>
+        <div class="heart" onclick="show(2)">💝</div>
+        <p>Tap the heart, <b>Praneshwari</b></p>
+    </div>
+
+    <div class="card hidden" id="s2">
+        <h2>My Favorite View</h2>
+        <div class="photo-slot"><img src="pic1.jpg" alt="Our Moment"></div>
+        <p class="message">"Every time I look at you, I realize how lucky I am to have you in my life."</p>
+        <button class="btn" onclick="show(3)">One More Thing</button>
+    </div>
+
+    <div class="card hidden" id="s3">
+        <h1>I Love You ❤️</h1>
+        <div class="photo-slot"><img src="pic2.jpg" alt="Always"></div>
+        <p>You aren't just Sneha to me. You are my <b>Praneshwari</b>—the queen of my heart.</p>
+        <p>Happy Valentine's Day!</p>
+        <button class="btn" onclick="show(1)">See Again</button>
+    </div>
+
+    <script>
+        function show(n) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('s' + n).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
